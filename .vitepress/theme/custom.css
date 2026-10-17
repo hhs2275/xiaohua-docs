@@ -1,0 +1,218 @@
+/* ---------- 主题色（对齐小划的粉色） ---------- */
+:root {
+  --vp-c-brand-1: #e85d86;
+  --vp-c-brand-2: #e04a76;
+  --vp-c-brand-3: #c93c66;
+  --vp-c-brand-soft: rgba(232, 93, 134, 0.14);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #e85d86 20%, #b06ae0);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #e85d86 50%, #b06ae0 50%);
+  --vp-home-hero-image-filter: blur(44px);
+}
+
+/* ---------- 正文里的聊天截图 ---------- */
+/* 截图是浅色的（QQ 浅色模式），加一层描边让它在深色模式下不显得突兀 */
+.vp-doc img[src*='/images/'] {
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+}
+
+.dark .vp-doc img[src*='/images/'] {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* 可点击放大的截图：去掉链接态样式，只保留手型光标 */
+.vp-doc a:has(> img[src*='/images/']) {
+  display: block;
+  text-decoration: none;
+}
+
+.vp-doc a:has(> img[src*='/images/']):hover img[src*='/images/'] {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 4px 20px rgba(232, 93, 134, 0.25);
+}
+
+/* 截图下方的说明文字 */
+.vp-doc .shot-hint {
+  display: block;
+  margin: -0.5em 0 2em;
+  text-align: center;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- 权重对比：三张图并排 ---------- */
+.weight-row {
+  display: flex;
+  gap: 12px;
+  margin: 1.5em 0;
+}
+
+.weight-row figure {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.weight-row img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: #fff;
+}
+
+.weight-row figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+@media (max-width: 640px) {
+  .weight-row {
+    flex-direction: column;
+  }
+}
+
+/* ---------- 互发消息样式（复刻 QQ 群对话） ---------- */
+.chat {
+  margin: 1.5em 0;
+  padding: 16px 14px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.chat .msg {
+  margin-bottom: 14px;
+}
+
+.chat .msg:last-child {
+  margin-bottom: 0;
+}
+
+.chat .who {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--vp-c-text-2);
+}
+
+.chat .bubble {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* 用户发言：靠右，品牌色 */
+.chat .msg.user {
+  text-align: right;
+}
+
+.chat .msg.user .bubble {
+  display: inline-block;
+  text-align: left;
+  max-width: 92%;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+/* 小划发言：靠左，浅底 */
+.chat .msg.bot .bubble {
+  display: inline-block;
+  max-width: 92%;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+}
+
+/* 气泡里的代码不要撑破 */
+.chat .bubble code {
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.chat .msg.user .bubble code {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* 气泡里的图片 */
+.chat .bubble img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin: 0;
+  border-radius: 8px;
+}
+
+.chat .msg.bot .bubble:has(img) {
+  padding: 8px;
+  background: var(--vp-c-bg);
+}
+
+/* ---------- 带复制按钮的指令框 ---------- */
+.cmd-copy {
+  position: relative;
+  margin: 1.2em 0;
+}
+
+.cmd-copy-text {
+  margin: 0;
+  padding: 16px 16px 16px 16px;
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+  overflow-x: auto;
+}
+
+.cmd-copy-text code {
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--vp-c-text-1);
+  background: transparent;
+  padding: 0;
+}
+
+.cmd-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.cmd-copy-btn:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.cmd-copy-btn.is-done {
+  color: #fff;
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+/* ---------- 首页特性卡片里的指令 ---------- */
+.vp-doc table code {
+  white-space: nowrap;
+}

@@ -1,0 +1,15 @@
+{
+  "name": "xiaohua-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "小划 AI 绘图机器人使用教程",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}

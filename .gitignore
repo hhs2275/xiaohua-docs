@@ -1,0 +1,14 @@
+# 依赖
+node_modules/
+
+# 构建产物与缓存（VitePress 在站点根目录，没有 docs/ 这一层）
+.vitepress/dist/
+.vitepress/cache/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.log
+
+# 本地临时文件
+新建 文本文档.txt
