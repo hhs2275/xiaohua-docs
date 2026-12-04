@@ -10,11 +10,9 @@
 
 ## 给 AI agent 看
 
-本仓库配了一个项目级 skill：`.dsh/skills/xiaohua-docs/SKILL.md`
+本仓库的项目级 skill 见 [xiaohua-docs](.agents/skills/xiaohua-docs/SKILL.md)。
 
 它写清楚了怎么写这个站——页面结构、聊天演示标记、图片压缩、构建验证，以及几条踩过的坑。让 agent 先读它再动手。
-
-（`E:\1\.dsh\skills\xiaohua-docs\SKILL.md` 也有一份，给在上级目录打开工作区的 agent 用。）
 
 ## 常用命令
 
@@ -112,7 +110,7 @@ sidebar: {
 
 ### 加一张截图
 
-图片放进 `public/images/`，在 `.md` 里这样写（**用 `/` 开头的绝对路径，不要用相对路径**）：
+图片放进 `public/images/`，在 `.md` 里用 **`/images/` 开头的站点路径**引用。
 
 ```markdown
 [![说明文字](/images/xxx.jpg)](/images/xxx.jpg)
