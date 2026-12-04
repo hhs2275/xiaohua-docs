@@ -2,6 +2,12 @@
 
 小划 AI 绘图机器人的使用教程站，基于 [VitePress](https://vitepress.dev/) 构建。
 
+## 加入 QQ 群
+
+用 QQ 扫码加入「划划水の泡泡岛」（群号 `112879548`）。
+
+<img src="./public/images/qq-group-qr.jpg" width="360" alt="划划水の泡泡岛 QQ 群入群二维码">
+
 ## 给 AI agent 看
 
 本仓库配了一个项目级 skill：`.dsh/skills/xiaohua-docs/SKILL.md`
